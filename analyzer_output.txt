@@ -1,0 +1,188 @@
+##### baseline
+=== baseline.tflite ===
+
+Your TFLite model has '1' subgraph(s). In the subgraph description below,
+T# represents the Tensor numbers. For example, in Subgraph#0, the FULLY_CONNECTED op takes
+tensor #0 and tensor #5 and tensor #6 as input and produces tensor #7 as output.
+
+Subgraph#0 main(T#0) -> [T#10]
+  Op#0 FULLY_CONNECTED(T#0, T#5, T#6) -> [T#7]
+  Op#1 FULLY_CONNECTED(T#7, T#4, T#1) -> [T#8]
+  Op#2 FULLY_CONNECTED(T#8, T#3, T#2) -> [T#9]
+  Op#3 LOGISTIC(T#9) -> [T#10]
+
+Tensors of Subgraph#0
+  T#0(serving_default_input_1:0) shape_signature:[-1, 3], type:FLOAT32
+  T#1(sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape:[8], type:FLOAT32 RO 32 bytes, buffer: 2, data:[0.863039, -0.867866, -0.891794, -0.885812, -0.868964, ...]
+  T#2(sequential/dense_2/BiasAdd) shape:[1], type:FLOAT32 RO 4 bytes, buffer: 3, data:[0.877257]
+  T#3(sequential/dense_2/MatMul) shape:[1, 8], type:FLOAT32 RO 32 bytes, buffer: 4, data:[0.520788, -0.0484006, -0.174665, -0.500582, -0.128037, ...]
+  T#4(sequential/dense_1/MatMul) shape:[8, 12], type:FLOAT32 RO 384 bytes, buffer: 5, data:[0.492525, -0.415961, 0.257941, 0.276585, 0.448117, ...]
+  T#5(sequential/dense/MatMul) shape:[12, 3], type:FLOAT32 RO 144 bytes, buffer: 6, data:[0.403267, 0.569538, 0.678761, 0.156213, -0.0765427, ...]
+  T#6(sequential/dense/Relu;sequential/dense/BiasAdd) shape:[12], type:FLOAT32 RO 48 bytes, buffer: 7, data:[-0.95581, -0.0516147, 0, 0.906425, 0, ...]
+  T#7(sequential/dense/MatMul;sequential/dense/Relu;sequential/dense/BiasAdd) shape_signature:[-1, 12], type:FLOAT32
+  T#8(sequential/dense_1/MatMul;sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape_signature:[-1, 8], type:FLOAT32
+  T#9(sequential/dense_2/MatMul;sequential/dense_2/BiasAdd) shape_signature:[-1, 1], type:FLOAT32
+  T#10(StatefulPartitionedCall:0) shape_signature:[-1, 1], type:FLOAT32
+
+---------------------------------------------------------------
+Your TFLite model has '1' signature_def(s).
+
+Signature#0 key: 'serving_default'
+- Subgraph: Subgraph#0
+- Inputs: 
+    'input_1' : T#0
+- Outputs: 
+    'dense_2' : T#10
+
+---------------------------------------------------------------
+              Model size:       2724 bytes
+    Non-data buffer size:       1968 bytes (72.25 %)
+  Total data buffer size:        756 bytes (27.75 %)
+    (Zero value buffers):          0 bytes (00.00 %)
+
+* Buffers of TFLite model are mostly used for constant tensors.
+  And zero value buffers are buffers filled with zeros.
+  Non-data buffers area are used to store operators, subgraphs and etc.
+  You can find more details from https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/schema/schema.fbs
+
+##### int8
+=== int8.tflite ===
+
+Your TFLite model has '1' subgraph(s). In the subgraph description below,
+T# represents the Tensor numbers. For example, in Subgraph#0, the FULLY_CONNECTED op takes
+tensor #0 and tensor #6 and tensor #5 as input and produces tensor #7 as output.
+
+Subgraph#0 main(T#0) -> [T#10]
+  Op#0 FULLY_CONNECTED(T#0, T#6, T#5[-488, -35, 0, 526, 0, ...]) -> [T#7]
+  Op#1 FULLY_CONNECTED(T#7, T#4, T#3[483, -362, -580, -505, -519, ...]) -> [T#8]
+  Op#2 FULLY_CONNECTED(T#8, T#2, T#1[554]) -> [T#9]
+  Op#3 LOGISTIC(T#9) -> [T#10]
+
+Tensors of Subgraph#0
+  T#0(serving_default_input_1:0) shape_signature:[-1, 3], type:INT8
+  T#1(sequential/dense_2/BiasAdd) shape:[1], type:INT32 RO 4 bytes, buffer: 2, data:[554]
+  T#2(sequential/dense_2/MatMul) shape:[1, 8], type:INT8 RO 8 bytes, buffer: 3, data:[K, ., ., ., ., ...]
+  T#3(sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape:[8], type:INT32 RO 32 bytes, buffer: 4, data:[483, -362, -580, -505, -519, ...]
+  T#4(sequential/dense_1/MatMul) shape:[8, 12], type:INT8 RO 96 bytes, buffer: 5, data:[., ., C, G, t, ...]
+  T#5(sequential/dense/Relu;sequential/dense/BiasAdd) shape:[12], type:INT32 RO 48 bytes, buffer: 6, data:[-488, -35, 0, 526, 0, ...]
+  T#6(sequential/dense/MatMul) shape:[12, 3], type:INT8 RO 36 bytes, buffer: 7, data:[K, k, ., ', ., ...]
+  T#7(sequential/dense/MatMul;sequential/dense/Relu;sequential/dense/BiasAdd) shape_signature:[-1, 12], type:INT8
+  T#8(sequential/dense_1/MatMul;sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape_signature:[-1, 8], type:INT8
+  T#9(sequential/dense_2/MatMul;sequential/dense_2/BiasAdd) shape_signature:[-1, 1], type:INT8
+  T#10(StatefulPartitionedCall:0) shape_signature:[-1, 1], type:INT8
+
+---------------------------------------------------------------
+Your TFLite model has '1' signature_def(s).
+
+Signature#0 key: 'serving_default'
+- Subgraph: Subgraph#0
+- Inputs: 
+    'input_1' : T#0
+- Outputs: 
+    'dense_2' : T#10
+
+---------------------------------------------------------------
+              Model size:       3136 bytes
+    Non-data buffer size:       2800 bytes (89.29 %)
+  Total data buffer size:        336 bytes (10.71 %)
+    (Zero value buffers):          0 bytes (00.00 %)
+
+* Buffers of TFLite model are mostly used for constant tensors.
+  And zero value buffers are buffers filled with zeros.
+  Non-data buffers area are used to store operators, subgraphs and etc.
+  You can find more details from https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/schema/schema.fbs
+
+##### int8_per_tensor
+=== int8_per_tensor.tflite ===
+
+Your TFLite model has '1' subgraph(s). In the subgraph description below,
+T# represents the Tensor numbers. For example, in Subgraph#0, the FULLY_CONNECTED op takes
+tensor #0 and tensor #6 and tensor #5 as input and produces tensor #7 as output.
+
+Subgraph#0 main(T#0) -> [T#10]
+  Op#0 FULLY_CONNECTED(T#0, T#6, T#5[-488, -26, 0, 462, 0, ...]) -> [T#7]
+  Op#1 FULLY_CONNECTED(T#7, T#4, T#3[360, -362, -372, -370, -363, ...]) -> [T#8]
+  Op#2 FULLY_CONNECTED(T#8, T#2, T#1[554]) -> [T#9]
+  Op#3 LOGISTIC(T#9) -> [T#10]
+
+Tensors of Subgraph#0
+  T#0(serving_default_input_1:0) shape_signature:[-1, 3], type:INT8
+  T#1(sequential/dense_2/BiasAdd) shape:[1], type:INT32 RO 4 bytes, buffer: 2, data:[554]
+  T#2(sequential/dense_2/MatMul) shape:[1, 8], type:INT8 RO 8 bytes, buffer: 3, data:[K, ., ., ., ., ...]
+  T#3(sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape:[8], type:INT32 RO 32 bytes, buffer: 4, data:[360, -362, -372, -370, -363, ...]
+  T#4(sequential/dense_1/MatMul) shape:[8, 12], type:INT8 RO 96 bytes, buffer: 5, data:[_, ., 2, 5, V, ...]
+  T#5(sequential/dense/Relu;sequential/dense/BiasAdd) shape:[12], type:INT32 RO 48 bytes, buffer: 6, data:[-488, -26, 0, 462, 0, ...]
+  T#6(sequential/dense/MatMul) shape:[12, 3], type:INT8 RO 36 bytes, buffer: 7, data:[K, k, ., ., ., ...]
+  T#7(sequential/dense/MatMul;sequential/dense/Relu;sequential/dense/BiasAdd) shape_signature:[-1, 12], type:INT8
+  T#8(sequential/dense_1/MatMul;sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape_signature:[-1, 8], type:INT8
+  T#9(sequential/dense_2/MatMul;sequential/dense_2/BiasAdd) shape_signature:[-1, 1], type:INT8
+  T#10(StatefulPartitionedCall:0) shape_signature:[-1, 1], type:INT8
+
+---------------------------------------------------------------
+Your TFLite model has '1' signature_def(s).
+
+Signature#0 key: 'serving_default'
+- Subgraph: Subgraph#0
+- Inputs: 
+    'input_1' : T#0
+- Outputs: 
+    'dense_2' : T#10
+
+---------------------------------------------------------------
+              Model size:       2704 bytes
+    Non-data buffer size:       2368 bytes (87.57 %)
+  Total data buffer size:        336 bytes (12.43 %)
+    (Zero value buffers):          0 bytes (00.00 %)
+
+* Buffers of TFLite model are mostly used for constant tensors.
+  And zero value buffers are buffers filled with zeros.
+  Non-data buffers area are used to store operators, subgraphs and etc.
+  You can find more details from https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/schema/schema.fbs
+
+##### pruned
+=== pruned.tflite ===
+
+Your TFLite model has '1' subgraph(s). In the subgraph description below,
+T# represents the Tensor numbers. For example, in Subgraph#0, the FULLY_CONNECTED op takes
+tensor #0 and tensor #5 and tensor #6 as input and produces tensor #7 as output.
+
+Subgraph#0 main(T#0) -> [T#10]
+  Op#0 FULLY_CONNECTED(T#0, T#5, T#6) -> [T#7]
+  Op#1 FULLY_CONNECTED(T#7, T#4, T#1) -> [T#8]
+  Op#2 FULLY_CONNECTED(T#8, T#3, T#2) -> [T#9]
+  Op#3 LOGISTIC(T#9) -> [T#10]
+
+Tensors of Subgraph#0
+  T#0(serving_default_input_1:0) shape_signature:[-1, 3], type:FLOAT32
+  T#1(sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape:[8], type:FLOAT32 RO 32 bytes, buffer: 2, data:[0.858362, -0.873777, -0.896404, -0.887254, -0.873671, ...]
+  T#2(sequential/dense_2/BiasAdd) shape:[1], type:FLOAT32 RO 4 bytes, buffer: 3, data:[0.874919]
+  T#3(sequential/dense_2/MatMul) shape:[1, 8], type:FLOAT32 RO 32 bytes, buffer: 4, data:[0.473136, -0, 0, -0.602486, 0, ...]
+  T#4(sequential/dense_1/MatMul) shape:[8, 12], type:FLOAT32 RO 384 bytes, buffer: 5, data:[0.443804, -0.414049, 0, 0, 0.448117, ...]
+  T#5(sequential/dense/MatMul) shape:[12, 3], type:FLOAT32 RO 144 bytes, buffer: 6, data:[0.396469, 0.593423, 0.764425, -0, -0, ...]
+  T#6(sequential/dense/Relu;sequential/dense/BiasAdd) shape:[12], type:FLOAT32 RO 48 bytes, buffer: 7, data:[-0.971941, -0.0519857, 0, 0.904829, 0, ...]
+  T#7(sequential/dense/MatMul;sequential/dense/Relu;sequential/dense/BiasAdd) shape_signature:[-1, 12], type:FLOAT32
+  T#8(sequential/dense_1/MatMul;sequential/dense_1/Relu;sequential/dense_1/BiasAdd) shape_signature:[-1, 8], type:FLOAT32
+  T#9(sequential/dense_2/MatMul;sequential/dense_2/BiasAdd) shape_signature:[-1, 1], type:FLOAT32
+  T#10(StatefulPartitionedCall:0) shape_signature:[-1, 1], type:FLOAT32
+
+---------------------------------------------------------------
+Your TFLite model has '1' signature_def(s).
+
+Signature#0 key: 'serving_default'
+- Subgraph: Subgraph#0
+- Inputs: 
+    'input_1' : T#0
+- Outputs: 
+    'dense_2' : T#10
+
+---------------------------------------------------------------
+              Model size:       2724 bytes
+    Non-data buffer size:       1968 bytes (72.25 %)
+  Total data buffer size:        756 bytes (27.75 %)
+    (Zero value buffers):          0 bytes (00.00 %)
+
+* Buffers of TFLite model are mostly used for constant tensors.
+  And zero value buffers are buffers filled with zeros.
+  Non-data buffers area are used to store operators, subgraphs and etc.
+  You can find more details from https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/schema/schema.fbs
+
