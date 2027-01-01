@@ -56,11 +56,11 @@ TF_USE_LEGACY_KERAS=1 python run_experiment.py
 ├── figure1.png                  # Figure 1
 ├── analyzer_output.txt          # TensorFlow Lite Model Analyzer output
 ├── *.tflite                     # Exported 161-parameter models
-├── extended/                    # Results of each additional step and the models of each network size
-├── cortex_m/                    # Test program for the emulated Cortex-M3 and Cortex-M4F cores
 ├── ADDITIONAL_MEASUREMENTS.md   # How to run the additional measurements
 ├── requirements.txt             # Environment dependencies
 └── README.md                    # Project documentation
 ```
+
+The test program for the emulated Cortex-M cores is not included in this repository. Its raw results are in `results_extended.json` under `cortex_m_emulated`.
  
 The earlier scripts (`train_baseline.py`, `optimize_model.py`, `benchmark_speed.py`) are replaced by `run_experiment.py`. `optimize_model.py` converted an untrained copy of the network and exported the pruned model without `strip_pruning`, so its results are not valid.
