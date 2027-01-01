@@ -8,8 +8,8 @@ Files behind Tables 2 to 6, Figure 1 and Appendix B of the revised manuscript. `
 | `make_figure.py` | Figure 1 |
 | `results_extended.json` | All raw results of the additional measurements |
 | `analyzer_output.txt` | TensorFlow Lite Model Analyzer output |
-| `extended/` | One JSON file for each step, and the exported models of each network size |
-| `cortex_m/` | Bare-metal test program for emulated Cortex-M3 and Cortex-M4F cores |
+
+`run_extended.py` creates an `extended/` folder when it runs, with one JSON file for each step and the exported models of each network size. That folder is not included in this repository.
 
 ## Run
 
@@ -23,7 +23,11 @@ python run_extended.py latency
 python run_extended.py latency_sweep
 ```
 
-The Cortex-M part needs `gcc-arm-none-eabi`, `libstdc++-arm-none-eabi-newlib` and `qemu-system-arm`, and a checkout of tflite-micro (commit `0afb6241d6e1e08e2f09efc4db2ba9eda538794c`):
+`python run_extended.py merge` collects the files in `extended/` into `results_extended.json`, and `python make_figure.py` draws Figure 1. Keep a copy of `results_extended.json` before you run `merge`: it overwrites the file, and the emulated Cortex-M results would be lost.
+
+## Emulated Cortex-M cores
+
+The test program for the emulated Cortex-M3 and Cortex-M4F cores is not included in this repository, so Table 6 cannot be reproduced from these files alone. The raw results are in `results_extended.json` under `cortex_m_emulated`. The measurements used QEMU and tflite-micro (commit `0afb6241d6e1e08e2f09efc4db2ba9eda538794c`) with the CMSIS-NN kernels. The library was built with:
 
 ```bash
 cd tflite-micro
@@ -31,8 +35,6 @@ for a in cortex-m3 cortex-m4+fp; do
   make -j2 -f tensorflow/lite/micro/tools/make/Makefile TARGET=cortex_m_generic TARGET_ARCH=$a \
     OPTIMIZED_KERNEL_DIR=cmsis_nn TARGET_TOOLCHAIN_ROOT=/usr/bin/ BUILD_TYPE=release microlite
 done
-cd ../TinyML_Research/cortex_m && python run_cortex_m.py ../../tflite-micro
-cd .. && python run_extended.py merge && python make_figure.py
 ```
 
 The results from the emulator are memory use and executed instructions. They are not latencies and say nothing about power consumption.
